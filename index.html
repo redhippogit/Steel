@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tom Walter Steel™ — Visionary. Pioneer. Legend In His Own Mind.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --usa-red: #B22234;
+    --usa-red-bright: #E8293A;
+    --usa-blue: #3C3B6E;
+    --usa-blue-bright: #5A58AA;
+    --usa-white: #FFFFFF;
+    --gold: #B22234;
+    --dark: #05050E;
+    --darker: #02020A;
+    --cream: #FFFFFF;
+    --muted: #7a7aaa;
+    --green: #5A58AA;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background: var(–dark);
+color: var(–cream);
+font-family: ‘Space Mono’, monospace;
+overflow-x: hidden;
+cursor: crosshair;
+}
+
+.stars-bg {
+position: fixed;
+top: 0; left: 0; right: 0; bottom: 0;
+pointer-events: none;
+z-index: 0;
+overflow: hidden;
+}
+
+.star-dot {
+position: absolute;
+width: 2px; height: 2px;
+background: white;
+border-radius: 50%;
+animation: twinkle var(–dur, 3s) ease-in-out infinite;
+opacity: 0;
+}
+
+@keyframes twinkle {
+0%,100%{opacity:0;}
+50%{opacity:var(–bright,0.6);}
+}
+
+.usa-stripe-left {
+position: fixed; left:0; top:0; bottom:0; width:12px;
+background: repeating-linear-gradient(180deg, var(–usa-red) 0,var(–usa-red) 20px, var(–usa-white) 20px, var(–usa-white) 40px);
+z-index:100; opacity:0.7;
+}
+
+.usa-stripe-right {
+position: fixed; right:0; top:0; bottom:0; width:12px;
+background: repeating-linear-gradient(180deg, var(–usa-red) 0,var(–usa-red) 20px, var(–usa-white) 20px, var(–usa-white) 40px);
+z-index:100; opacity:0.7;
+}
+
+.ticker {
+background: var(–usa-red);
+color: white;
+padding: 9px 0;
+overflow: hidden;
+white-space: nowrap;
+font-size: 11px;
+letter-spacing: 2px;
+position: relative;
+z-index: 10;
+border-bottom: 3px solid var(–usa-blue);
+}
+
+.ticker-inner {
+display: inline-block;
+animation: ticker 35s linear infinite;
+}
+
+@keyframes ticker {
+from { transform: translateX(100vw); }
+to { transform: translateX(-100%); }
+}
+
+.hero {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+position: relative;
+overflow: hidden;
+padding: 3rem 2rem;
+text-align: center;
+z-index: 1;
+}
+
+.hero::before {
+content: ‘’;
+position: absolute; inset: 0;
+background: linear-gradient(180deg, rgba(178,34,52,0.18) 0%, rgba(8,8,15,0) 15%, rgba(8,8,15,0) 85%, rgba(60,59,110,0.25) 100%);
+pointer-events: none;
+}
+
+.hero-star-1, .hero-star-2, .hero-star-3 {
+position: absolute;
+font-size: 200px;
+opacity: 0.035;
+user-select: none;
+pointer-events: none;
+animation: slowspin 40s linear infinite;
+line-height: 1;
+}
+
+.hero-star-1 { top: -60px; left: -60px; color: var(–usa-white); }
+.hero-star-2 { bottom: -80px; right: -60px; color:var(–usa-red-bright); animation-direction: reverse; }
+.hero-star-3 { top: 40%; left: 60%; color: var(–usa-red); font-size: 150px; }
+
+@keyframes slowspin { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+
+.hero-bg-text {
+position: absolute;
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(80px, 20vw, 280px);
+color: rgba(255,255,255,0.025);
+letter-spacing: -8px;
+user-select: none;
+animation: slowdrift 20s ease-in-out infinite alternate;
+white-space: nowrap;
+pointer-events: none;
+}
+
+@keyframes slowdrift {
+from{transform:translateX(-5%) rotate(-1deg);}
+to{transform:translateX(5%) rotate(1deg);}
+}
+
+.eagle {
+font-size: 90px;
+animation: eaglebob 3s ease-in-out infinite;
+display: block;
+filter: drop-shadow(0 0 30px rgba(178,34,52,0.5));
+}
+
+@keyframes eaglebob {
+0%,100%{transform:translateY(0) scale(1);}
+50%{transform:translateY(-15px) scale(1.05);}
+}
+
+.hero h1 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(42px, 11vw, 130px);
+line-height: 0.88;
+text-shadow: 6px 6px 0 var(–usa-red), 12px 12px 0 rgba(0,0,0,0.4);
+letter-spacing: 3px;
+position: relative;
+color: var(–usa-white);
+}
+
+.hero h1 .name-gold {
+color:var(–usa-red-bright);
+display: block;
+text-shadow: 4px 4px 0 #3C3B6E, 8px 8px 0 rgba(0,0,0,0.4);
+}
+
+.hero h1 .subtitle-line {
+display: block;
+font-size: 0.38em;
+color: var(–usa-red);
+letter-spacing: 8px;
+text-shadow: none;
+margin-top: 0.3em;
+}
+
+.hero-tagline {
+font-family: ‘Permanent Marker’, cursive;
+font-size: clamp(13px, 2.5vw, 20px);
+color: rgba(255,255,255,0.55);
+margin-top: 1.5rem;
+max-width: 550px;
+line-height: 1.7;
+}
+
+.hero-tagline em { color:var(–usa-red-bright); font-style: normal; }
+
+.stars-row {
+display: flex; gap: 8px; margin-top: 1.5rem;
+justify-content: center; align-items: center;
+font-size: 22px; opacity: 0.8;
+}
+
+.scroll-hint {
+position: absolute; bottom: 28px;
+font-size: 10px; color: var(–muted);
+letter-spacing: 4px; text-transform: uppercase;
+animation: pulse 2.5s ease infinite;
+}
+
+@keyframes pulse { 0%,100%{opacity:0.2;} 50%{opacity:1;} }
+
+.page-wrap { position: relative; z-index: 1; padding: 0 14px; }
+
+section { max-width: 860px; margin: 0 auto; padding: 4rem 0.5rem; }
+
+.section-title {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(30px, 6vw, 62px);
+color: var(–usa-white);
+letter-spacing: 3px;
+margin-bottom: 2rem;
+position: relative;
+padding-bottom: 0.6rem;
+}
+
+.section-title::after {
+content: ‘’;
+position: absolute;
+bottom: 0; left: 0;
+height: 4px; width: 100%;
+background: repeating-linear-gradient(90deg,
+var(–usa-red) 0,var(–usa-red) 30px,
+var(–usa-white) 30px, var(–usa-white) 60px,
+var(–usa-blue) 60px, var(–usa-blue) 90px
+);
+}
+
+.section-title small {
+display: block;
+font-family: ‘Space Mono’, monospace;
+font-size: 11px; color: var(–usa-red);
+font-weight: normal; letter-spacing: 5px;
+text-transform: uppercase; margin-bottom: 4px;
+}
+
+.patriot-card {
+background: linear-gradient(135deg, rgba(60,59,110,0.25), rgba(8,8,15,0.8));
+border: 1px solid rgba(255,255,255,0.1);
+border-left: 4px solid var(–usa-red);
+padding: 1.5rem;
+margin-bottom: 1.2rem;
+position: relative;
+transition: all 0.25s;
+}
+
+.patriot-card:hover {
+border-left-color:var(–usa-red-bright);
+background: linear-gradient(135deg, rgba(60,59,110,0.4), rgba(8,8,15,0.8));
+transform: translateX(3px);
+}
+
+.patriot-card .star-bullet {
+position: absolute; top: 1.2rem; right: 1.2rem;
+color:var(–usa-red-bright); font-size: 16px; opacity: 0.5;
+}
+
+.dashboard {
+background: rgba(0,0,0,0.5);
+border: 2px solid rgba(255,255,255,0.08);
+padding: 1.5rem;
+margin-top: 2rem;
+position: relative;
+overflow: hidden;
+}
+
+.dashboard::before {
+content: ‘🇺🇸’;
+position: absolute; top: -10px; right: -10px;
+font-size: 100px; opacity: 0.06;
+transform: rotate(10deg); pointer-events: none;
+}
+
+.dash-title {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 18px; color:var(–usa-red-bright);
+letter-spacing: 3px; margin-bottom: 1.2rem;
+text-transform: uppercase;
+}
+
+.progress-row { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.9rem; }
+
+.progress-label { font-size: 10px; color: var(–muted); width: 170px; flex-shrink: 0; letter-spacing: 0.5px; }
+
+.progress-bar {
+flex: 1; height: 14px;
+background: rgba(255,255,255,0.05);
+border: 1px solid rgba(255,255,255,0.08);
+overflow: hidden;
+}
+
+.progress-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–usa-blue), #6666CC);
+transition: width 2s ease;
+}
+
+.progress-fill.red { background: linear-gradient(90deg, #5c0000, var(–usa-red)); }
+.progress-fill.gold { background: linear-gradient(90deg, #3C3B6E, var(–gold)); }
+
+.progress-value { font-size: 10px; color: var(–muted); width: 28px; text-align: right; flex-shrink: 0; }
+
+.timeline { position: relative; padding-left: 2rem; }
+
+.timeline::before {
+content: ‘’;
+position: absolute; left: 4px; top: 0; bottom: 0; width: 2px;
+background: repeating-linear-gradient(180deg,
+var(–usa-red) 0,var(–usa-red) 15px,
+var(–usa-white) 15px, var(–usa-white) 25px,
+var(–usa-blue) 25px, var(–usa-blue) 40px
+);
+opacity: 0.6;
+}
+
+.timeline-item {
+position: relative;
+margin-bottom: 1.8rem;
+padding: 1.1rem 1.2rem;
+background: rgba(255,255,255,0.02);
+border: 1px solid rgba(255,255,255,0.07);
+cursor: pointer;
+transition: all 0.25s;
+}
+
+.timeline-item:hover {
+background: rgba(255,255,255,0.05);
+border-color: rgba(255,255,255,0.2);
+transform: translateX(4px);
+}
+
+.timeline-item::before {
+content: ‘★’;
+position: absolute; left: -2.2rem; top: 1rem;
+color:var(–usa-red-bright); font-size: 14px;
+}
+
+.timeline-year { font-family:‘Bebas Neue’,sans-serif; font-size:22px; color:var(–usa-red); letter-spacing:2px; }
+.timeline-title { font-size:13px; color:var(–usa-white); font-weight:bold; margin:4px 0 6px; }
+.timeline-desc { font-size:11px; color:var(–muted); line-height:1.7; }
+
+.badge {
+display: inline-block; font-size: 8px;
+padding: 2px 7px; letter-spacing: 2px;
+text-transform: uppercase; margin-left: 6px;
+vertical-align: middle; font-family: ‘Space Mono’, monospace;
+}
+
+.badge-red { background:rgba(178,34,52,0.3); color:#ff6666; border:1px solid var(–usa-red); }
+.badge-blue { background:rgba(60,59,110,0.5); color:#FFFFFF; border:1px solid rgba(100,100,200,0.5); }
+.badge-gold { background:rgba(100,80,0,0.4); color:var(–usa-red-bright); border:1px solid var(–gold); }
+
+.game-container {
+background: rgba(0,0,0,0.6);
+border: 2px solid rgba(255,255,255,0.12);
+padding: 2rem;
+text-align: center;
+position: relative;
+margin: 1rem 0;
+}
+
+.game-container::before {
+content: ‘’;
+position: absolute; top: -4px; left: 0; right: 0; height: 4px;
+background: repeating-linear-gradient(90deg,
+var(–usa-red) 0,var(–usa-red) 20px,
+var(–usa-white) 20px, var(–usa-white) 40px,
+var(–usa-blue) 40px, var(–usa-blue) 60px
+);
+}
+
+.game-title { font-family:‘Bebas Neue’,sans-serif; font-size:26px; color:var(–usa-red-bright); letter-spacing:3px; margin-bottom:0.5rem; }
+.game-sub { font-size:11px; color:var(–muted); letter-spacing:1px; margin-bottom:1.5rem; }
+
+.slot-machine { display:flex; justify-content:center; gap:1rem; margin:1.5rem 0; flex-wrap:wrap; }
+
+.slot-reel {
+width:80px; height:80px;
+background:var(–darker);
+border:2px solid rgba(255,255,255,0.15);
+display:flex; align-items:center; justify-content:center;
+font-size:36px;
+box-shadow:0 0 20px rgba(178,34,52,0.2),inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+.slot-reel.spinning { animation: reel-spin 0.08s linear infinite; }
+
+@keyframes reel-spin {
+0%{transform:scaleY(1);} 50%{transform:scaleY(0.85);} 100%{transform:scaleY(1);}
+}
+
+.slot-result {
+background:rgba(60,59,110,0.2);
+border-left:3px solid var(–usa-blue);
+padding:0.8rem 1rem;
+font-size:12px; color:var(–usa-white);
+min-height:44px;
+display:flex; align-items:center; justify-content:center;
+margin:1rem 0; line-height:1.6;
+}
+
+.snakes-board {
+display:grid; grid-template-columns:repeat(5,1fr);
+gap:3px; max-width:340px; margin:0 auto 1rem;
+}
+
+.board-cell {
+aspect-ratio:1;
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.08);
+display:flex; align-items:center; justify-content:center;
+font-size:10px; position:relative;
+flex-direction:column; gap:2px; transition:background 0.2s;
+}
+
+.board-cell.player-cell { background:rgba(178,34,52,0.2); border-color:var(–usa-red-bright); }
+.board-cell.snake-cell { background:rgba(178,34,52,0.15); border-color:rgba(178,34,52,0.4); }
+.board-cell.ladder-cell { background:rgba(60,59,110,0.25); border-color:rgba(100,100,200,0.4); }
+.board-cell.goal-cell { background:rgba(60,59,110,0.2); border-color:var(–usa-red-bright); }
+
+.cell-num { font-size:7px; color:rgba(255,255,255,0.25); font-family:‘Space Mono’,monospace; }
+.cell-icon { font-size:15px; line-height:1; }
+
+.game-msg {
+font-size:12px; min-height:50px; padding:0.8rem 1rem;
+background:rgba(60,59,110,0.15);
+border-left:3px solid var(–usa-blue);
+margin:1rem 0; color:var(–usa-white); line-height:1.7; text-align:left;
+}
+
+.factcheck-wrap {
+background:linear-gradient(160deg, rgba(178,34,52,0.08), rgba(8,8,15,0.9));
+border:1px solid rgba(178,34,52,0.3);
+border-top:4px solid var(–usa-red);
+padding:2rem; position:relative; overflow:hidden;
+}
+
+.factcheck-wrap::after {
+content:‘🦅’; position:absolute;
+bottom:-15px; right:-10px;
+font-size:130px; opacity:0.06;
+transform:scaleX(-1); pointer-events:none;
+}
+
+.trump-claim-box {
+background:rgba(255,255,255,0.03);
+border-left:4px solid var(–usa-blue);
+padding:1rem 1.2rem; margin-bottom:1rem;
+font-size:13px; line-height:1.7;
+font-style:italic; color:#FFFFFF;
+}
+
+.truth-bar-wrap { margin:1rem 0; }
+
+.truth-bar-labels {
+display:flex; justify-content:space-between;
+font-size:9px; color:var(–muted);
+margin-bottom:4px; letter-spacing:1.5px; text-transform:uppercase;
+}
+
+.truth-bar {
+height:18px;
+background:rgba(255,255,255,0.06);
+border:1px solid rgba(255,255,255,0.08);
+overflow:hidden;
+}
+
+.truth-fill {
+height:100%;
+background:linear-gradient(90deg,#5c0000,var(–usa-red));
+transition:width 1.2s cubic-bezier(0.4,0,0.2,1);
+display:flex; align-items:center; justify-content:flex-end;
+padding-right:6px; font-size:9px; font-weight:bold;
+color:#FFFFFF; letter-spacing:1px; white-space:nowrap;
+}
+
+.verdict-tag {
+display:inline-block; padding:4px 12px;
+font-family:‘Bebas Neue’,sans-serif; font-size:16px;
+letter-spacing:2px; margin-top:8px;
+}
+
+.verdict-lie { background:var(–usa-red); color:#FFFFFF; }
+.verdict-mostly { background:#B22234; color:#FFFFFF; }
+.verdict-lol { background:var(–usa-blue); color:#FFFFFF; }
+.verdict-partial { background:#3C3B6E; color:#FFFFFF; }
+
+.fact-explanation { font-size:11px; color:var(–muted); margin-top:0.8rem; line-height:1.7; }
+
+.trump-score {
+margin-top:2rem; padding-top:1.5rem;
+border-top:1px solid rgba(178,34,52,0.2);
+text-align:center;
+}
+
+.star-rating { font-size:22px; letter-spacing:4px; }
+
+.nordic-box {
+background:linear-gradient(135deg, rgba(60,59,110,0.2), rgba(0,30,80,0.25));
+border:1px solid rgba(100,150,255,0.2);
+border-top:3px solid #4466AA;
+padding:2rem; margin:1.5rem 0;
+position:relative; overflow:hidden;
+}
+
+.nordic-box::after {
+content:‘🇸🇪🇩🇰🇳🇴’; position:absolute;
+top:12px; right:12px; font-size:22px; opacity:0.5;
+}
+
+.nordic-grid {
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+gap:1rem; margin:1.5rem 0;
+}
+
+.nordic-card {
+text-align:center; padding:1.2rem 0.5rem;
+background:rgba(255,255,255,0.03);
+border:1px solid rgba(100,150,255,0.15);
+transition:border-color 0.2s; cursor:pointer;
+}
+
+.nordic-card:hover { border-color:rgba(100,150,255,0.5); }
+.nordic-flag { font-size:36px; }
+.nordic-label { font-size:10px; color:var(–muted); margin-top:6px; letter-spacing:1px; }
+.nordic-pct { font-size:20px; color:var(–usa-white); margin-top:4px; font-family:‘Bebas Neue’,sans-serif; letter-spacing:2px; }
+
+.btn {
+background:transparent;
+border:2px solid rgba(255,255,255,0.25);
+color:var(–usa-white); padding:10px 24px;
+font-family:‘Space Mono’,monospace;
+font-size:11px; cursor:pointer;
+letter-spacing:2px; text-transform:uppercase;
+transition:all 0.2s;
+}
+
+.btn:hover { background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.5); }
+.btn-red { border-color:var(–usa-red); color:#FFFFFF; }
+.btn-red:hover { background:rgba(178,34,52,0.2); border-color:#FFFFFF; color:#FFFFFF; }
+.btn-blue { border-color:rgba(100,100,220,0.5); color:#FFFFFF; }
+.btn-blue:hover { background:rgba(60,59,110,0.3); border-color:#FFFFFF; color:#FFFFFF; }
+.btn-gold { border-color:var(–usa-red-bright); color:var(–usa-red-bright); }
+.btn-gold:hover { background:rgba(60,59,110,0.2); }
+
+.tip {
+cursor:help;
+border-bottom:1px dashed rgba(255,255,255,0.25);
+position:relative;
+}
+
+.tip::after {
+content:attr(data-tip);
+position:absolute; bottom:120%; left:50%;
+transform:translateX(-50%);
+background:#111; border:1px solid rgba(178,34,52,0.4);
+color:var(–usa-white); font-size:10px;
+padding:6px 10px; white-space:nowrap;
+display:none; z-index:200; pointer-events:none;
+}
+
+.tip:hover::after { display:block; }
+
+.confetti-piece {
+position:fixed; width:10px; height:10px; top:-10px;
+pointer-events:none; z-index:9999; border-radius:2px;
+animation:fall linear forwards;
+}
+
+@keyframes fall { to{transform:translateY(110vh) rotate(720deg);opacity:0;} }
+
+#easter-egg {
+display:none; position:fixed;
+top:50%; left:50%; transform:translate(-50%,-50%);
+background:var(–dark); border:3px solid var(–gold);
+padding:3rem 2rem; text-align:center;
+z-index:99999; max-width:400px; width:90%;
+box-shadow:0 0 60px rgba(178,34,52,0.3);
+}
+
+.usa-divider {
+height:6px;
+background:repeating-linear-gradient(90deg,
+var(–usa-red) 0,var(–usa-red) 40px,
+var(–usa-white) 40px, var(–usa-white) 80px,
+var(–usa-blue) 80px, var(–usa-blue) 120px
+);
+opacity:0.5;
+}
+
+footer {
+text-align:center; padding:3rem 1.5rem 4rem;
+border-top:1px solid rgba(255,255,255,0.06);
+font-size:10px; color:var(–muted);
+letter-spacing:1.5px; line-height:2.2;
+position:relative; z-index:1;
+}
+
+footer a { color:rgba(255,255,255,0.35); text-decoration:none; }
+footer a:hover { color:var(–usa-red-bright); }
+
+.glitch { position:relative; display:inline-block; }
+
+.glitch::before, .glitch::after {
+content:attr(data-text);
+position:absolute; top:0; left:0; width:100%; height:100%;
+}
+
+.glitch::before {
+color:var(–usa-red);
+clip-path:polygon(0 0,100% 0,100% 40%,0 40%);
+animation:glitch1 4s infinite;
+transform:translateX(-3px);
+}
+
+.glitch::after {
+color: var(–usa-blue-bright);
+clip-path:polygon(0 60%,100% 60%,100% 100%,0 100%);
+animation:glitch2 4s infinite;
+transform:translateX(3px);
+}
+
+@keyframes glitch1 {
+0%,88%,100%{opacity:0;}
+89%{transform:translateX(-5px) skewX(-8deg);opacity:0.9;}
+91%{transform:translateX(3px);opacity:0;}
+93%{transform:translateX(-3px);opacity:0.7;}
+95%{opacity:0;}
+}
+
+@keyframes glitch2 {
+0%,83%,100%{opacity:0;}
+84%{transform:translateX(5px) skewX(8deg);opacity:0.9;}
+86%{transform:translateX(-3px);opacity:0;}
+88%{transform:translateX(3px);opacity:0.7;}
+90%{opacity:0;}
+}
+
+@media(max-width:600px){
+.slot-reel{width:64px;height:64px;font-size:28px;}
+.snakes-board{max-width:280px;}
+.progress-label{width:120px;font-size:9px;}
+.usa-stripe-left,.usa-stripe-right{width:7px;}
+}
+</style>
+
+</head>
+<body>
+
+<div class="stars-bg" id="stars-bg"></div>
+<div class="usa-stripe-left"></div>
+<div class="usa-stripe-right"></div>
+
+<div class="ticker">
+  <span class="ticker-inner">
+    🚨 BREAKING: Tom Walter Steel spotted at whiteboard again — police on scene &nbsp;★&nbsp; 💼 NEW STARTUP: "SteelVision Nordic GmbH" — Address: his kitchen &nbsp;★&nbsp; 📊 RAV Baselland: Client of the Week, 104th consecutive week &nbsp;★&nbsp; 🏆 AWARD: "Most Creative LinkedIn Bio With Zero Revenue" — 3rd year running &nbsp;★&nbsp; 🇸🇪 Nordic partner confirms partnership: "Who is this?" &nbsp;★&nbsp; 🦅 Tom's ideas soaring like an eagle. Landing: TBD. &nbsp;★&nbsp; 💡 PITCH DECK UPDATE: Still almost finished. Since March. &nbsp;★&nbsp;
+  </span>
+</div>
+
+<div class="hero">
+  <div class="hero-bg-text">AMERICA</div>
+  <div class="hero-star-1">★</div>
+  <div class="hero-star-2">★</div>
+  <div class="hero-star-3">★</div>
+
+<span class="eagle">🦅</span>
+
+  <h1 class="glitch" data-text="TOM WALTER STEEL">
+    <span class="name-gold">TOM WALTER STEEL</span>
+    <span class="subtitle-line">Visionary ★ Entrepreneur ★ Legend</span>
+  </h1>
+
+  <p class="hero-tagline">
+    <em>"Ideas are the currency of the future."</em><br>
+    — Tom Walter Steel, filling out RAV forms, 2024
+  </p>
+
+  <div class="stars-row">🇺🇸 ★ ★ ★ ★ ★ 🇺🇸</div>
+  <div class="scroll-hint">▼ &nbsp; scroll to witness greatness &nbsp; ▼</div>
+</div>
+
+<div class="usa-divider"></div>
+<div class="page-wrap">
+
+<section>
+  <h2 class="section-title"><small>★ The Man ★ The Myth ★</small>BIO</h2>
+
+  <div class="patriot-card">
+    <div class="star-bullet">★</div>
+    <p style="font-size:13px;line-height:2;color:#FFFFFF;">
+      Tom Walter Steel — <span class="tip" data-tip="Origin unclear. Danish? Swedish? Could be Allschwil, BL.">Nordic-Scandinavian entrepreneurial force</span> from the greater Frenkendorf, Baselland area — is not simply a human being. He is a <em style="color:var(--usa-red-bright)">movement</em>. An idea. A <span class="tip" data-tip="Literally: exists exclusively in his head.">living ecosystem of disruption</span>.
+    </p>
+  </div>
+
+  <div class="patriot-card">
+    <div class="star-bullet">★</div>
+    <p style="font-size:13px;line-height:2;color:#FFFFFF;">
+      With the raw energy of three espressos and the execution rate of a sleeping golden retriever, Tom transforms the business world daily — from within. His portfolio spans Tech, Finance, F&B, Import/Export, NFTs, AI, Hydrogen and <span class="tip" data-tip="Seasonal. Not ready to announce.">Alpaca Breeding</span>.
+    </p>
+  </div>
+
+  <div class="patriot-card">
+    <div class="star-bullet">★</div>
+    <p style="font-size:13px;line-height:2;color:#FFFFFF;">
+      Currently in a <em style="color:var(--usa-red-bright)">"strategic pause"</em> — officially registered as RAV counseling sessions, Tuesdays at 2:00 PM. Frenkendorf. Baselland. Switzerland. <em style="color:rgba(255,255,255,0.5)">God Bless.</em>
+    </p>
+  </div>
+
+  <div class="dashboard">
+    <div class="dash-title">📊 Tom Steel — Live Status Dashboard™</div>
+
+```
+<div class="progress-row">
+  <div class="progress-label">💡 Ideas this week</div>
+  <div class="progress-bar"><div class="progress-fill gold" id="p1" style="width:0%"></div></div>
+  <div class="progress-value">97%</div>
+</div>
+<div class="progress-row">
+  <div class="progress-label">⚡ Of those: executed</div>
+  <div class="progress-bar"><div class="progress-fill red" id="p2" style="width:0%"></div></div>
+  <div class="progress-value">2%</div>
+</div>
+<div class="progress-row">
+  <div class="progress-label">📅 RAV appointments kept</div>
+  <div class="progress-bar"><div class="progress-fill" id="p3" style="width:0%"></div></div>
+  <div class="progress-value">100%</div>
+</div>
+<div class="progress-row">
+  <div class="progress-label">🌍 Nordic partner located</div>
+  <div class="progress-bar"><div class="progress-fill red" id="p4" style="width:0%"></div></div>
+  <div class="progress-value">❓</div>
+</div>
+<div class="progress-row">
+  <div class="progress-label">💍 Marriage stability</div>
+  <div class="progress-bar"><div class="progress-fill gold" id="p5" style="width:0%"></div></div>
+  <div class="progress-value">🙏</div>
+</div>
+
+<p style="font-size:9px;color:#5a5a8a;margin-top:1rem;letter-spacing:1.5px;line-height:2;">
+  DATA SOURCED LIVE FROM RAV BASELLAND &nbsp;·&nbsp;
+  <a href="https://www.arbeitslosen-kasse.ch/" target="_blank">Unemployment Insurance BL ↗</a>
+  &nbsp;·&nbsp;
+  <a href="https://www.baselland.ch/politik-und-behorden/direktionen/volkswirtschafts-und-gesundheitsdirektion/amt-fur-industrie-gewerbe-und-arbeit-aiga/arbeitsmarkt/regionale-arbeitsvermittlungszentren-rav" target="_blank">RAV Baselland ↗</a>
+</p>
+```
+
+  </div>
+</section>
+
+<div class="usa-divider"></div>
+
+<section>
+  <h2 class="section-title"><small>★ Career &amp; Visions ★</small>TIMELINE</h2>
+  <div class="timeline">
+
+```
+<div class="timeline-item">
+  <div class="timeline-year">2019 – 2022</div>
+  <div class="timeline-title">🖥️ Revendo GmbH — Tech Visionary <span class="badge badge-gold">employed</span></div>
+  <div class="timeline-desc">
+    Refurbishing second-hand Apple devices. Tom's description: <em>"Circular Economy with disruption DNA."</em> Colleagues' description: <em>"He cleaned MacBooks."</em><br>
+    <a href="https://www.revendo.com/" target="_blank" style="color:rgba(100,150,255,0.7);font-size:10px;letter-spacing:1px;">revendo.com ↗</a>
+  </div>
+</div>
+
+<div class="timeline-item">
+  <div class="timeline-year">2022</div>
+  <div class="timeline-title">🚀 SteelVision Nordic Consulting™ <span class="badge badge-red">stealth mode</span></div>
+  <div class="timeline-desc">Founded. Homepage planned. Domain registered. Then: nothing. The idea lives on in his head and Post-it notes across two walls.</div>
+</div>
+
+<div class="timeline-item">
+  <div class="timeline-year">2022 – present</div>
+  <div class="timeline-title">🏛️ RAV Baselland — Strategic Advisor <span class="badge badge-blue">self-appointed</span></div>
+  <div class="timeline-desc">
+    Weekly meetings with state-certified business coaches. Top-tier networking. Free coffee.<br>
+    <a href="https://www.baselland.ch/politik-und-behorden/direktionen/volkswirtschafts-und-gesundheitsdirektion/amt-fur-industrie-gewerbe-und-arbeit-aiga/arbeitsmarkt/regionale-arbeitsvermittlungszentren-rav" target="_blank" style="color:rgba(100,150,255,0.7);font-size:10px;letter-spacing:1px;">RAV Baselland ↗</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.arbeitslosen-kasse.ch/" target="_blank" style="color:rgba(100,150,255,0.7);font-size:10px;letter-spacing:1px;">AK Baselland ↗</a>
+  </div>
+</div>
+
+<div class="timeline-item">
+  <div class="timeline-year">2023</div>
+  <div class="timeline-title">🌍 The Nordic Partnership <span class="badge badge-red">unconfirmed</span></div>
+  <div class="timeline-desc">A former employer from the Scandinavian-Danish-Swedish area (nationality: TBD) allegedly set to compete as business partner. Details to follow. Possibly 2025. Maybe 2026.</div>
+</div>
+
+<div class="timeline-item">
+  <div class="timeline-year">2024</div>
+  <div class="timeline-title">💡 Pivot to AI + Hydrogen + Web3 <span class="badge badge-blue">in planning</span></div>
+  <div class="timeline-desc">Tom heard a 90-second podcast clip about ChatGPT. Everything changed forever. The new pitch deck is almost ready. Has been since March.</div>
+</div>
+```
+
+  </div>
+</section>
+
+<div class="usa-divider"></div>
+
+<section>
+  <h2 class="section-title"><small>★ Business Oracle ★</small>SLOT MACHINE</h2>
+  <div class="game-container">
+    <div class="game-title">🎰 TOM'S STARTUP GENERATOR 3000™</div>
+    <div class="game-sub">Simulate Tom's next billion-dollar idea. Powered by actual synapses.</div>
+
+```
+<div class="slot-machine">
+  <div class="slot-reel" id="reel1">🌍</div>
+  <div class="slot-reel" id="reel2">💡</div>
+  <div class="slot-reel" id="reel3">🚀</div>
+</div>
+
+<div class="slot-result" id="slot-result">Press SPIN to generate Tom's next million-dollar startup</div>
+<button class="btn btn-gold" onclick="spinSlots()">🎰 &nbsp; SPIN!</button>
+```
+
+  </div>
+</section>
+
+<div class="usa-divider"></div>
+
+<section>
+  <h2 class="section-title"><small>★ Career Simulation ★</small>SNAKES &amp; LADDERS</h2>
+  <div class="game-container">
+    <div class="game-title">🐍 TOM'S CAREER LADDER™</div>
+    <div class="game-sub">Roll and experience Tom's professional highs and lows. More snakes than ladders.</div>
+
+```
+<div class="snakes-board" id="snakes-board"></div>
+<div class="game-msg" id="snake-message">Roll the dice to start Tom's career journey!</div>
+
+<div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem;">
+  <button class="btn btn-gold" onclick="rollDice()">🎲 &nbsp; Roll!</button>
+  <button class="btn btn-red" onclick="resetGame()">↺ &nbsp; Reset</button>
+</div>
+
+<div style="display:flex;gap:2rem;justify-content:center;font-size:10px;color:var(--muted);flex-wrap:wrap;">
+  <span>🪜 Ladder = Career boost</span>
+  <span>🐍 Snake = Back to RAV</span>
+  <span>👑 Victory</span>
+</div>
+```
+
+  </div>
+</section>
+
+<div class="usa-divider"></div>
+
+<section>
+  <h2 class="section-title"><small>★ Disciple of the Month ★</small>TRUMP FACT-CHECK™</h2>
+  <div class="factcheck-wrap">
+    <p style="font-size:12px;color:var(--muted);margin-bottom:1.5rem;line-height:1.8;letter-spacing:0.5px;">
+      Tom describes himself as a <em style="color:var(--usa-red-bright)">"free thinker"</em> and <em style="color:var(--usa-red-bright)">"patriot of truth."</em><br>
+      He has shared the following statements with enthusiasm. We checked.
+    </p>
+
+```
+<div id="fact-claims"></div>
+
+<button class="btn btn-red" onclick="loadNextClaim()" style="margin-top:1rem;">🔄 &nbsp; Check Next Claim</button>
+
+<div class="trump-score">
+  <div style="font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.8rem;">Overall Truth Score:</div>
+  <div class="star-rating">⭐☆☆☆☆</div>
+  <div style="font-size:11px;color:var(--muted);margin-top:0.5rem;">"Creative" — 1 of 5 stars</div>
+</div>
+```
+
+  </div>
+</section>
+
+<div class="usa-divider"></div>
+
+<section>
+  <h2 class="section-title"><small>★ The Mystery Partner ★</small>NORDIC CONNECTION</h2>
+  <div class="nordic-box">
+    <p style="font-size:13px;line-height:2;color:#FFFFFF;margin-bottom:1.5rem;">
+      Somewhere in the <span class="tip" data-tip="We don't know either. Neither does Tom.">Nordic countries</span> — Denmark? Sweden? Norway? Finland? Iceland? — a former employer allegedly exists who is set to do business with Tom. Nationality: disputed. Existence: technically unconfirmed.
+    </p>
+
+```
+<div class="nordic-grid">
+  <div class="nordic-card">
+    <div class="nordic-flag">🇩🇰</div>
+    <div class="nordic-label">Danish?</div>
+    <div class="nordic-pct" id="dk-prob">35%</div>
+  </div>
+  <div class="nordic-card">
+    <div class="nordic-flag">🇸🇪</div>
+    <div class="nordic-label">Swedish?</div>
+    <div class="nordic-pct" id="se-prob">40%</div>
+  </div>
+  <div class="nordic-card">
+    <div class="nordic-flag">🇳🇴</div>
+    <div class="nordic-label">Norwegian?</div>
+    <div class="nordic-pct" id="no-prob">20%</div>
+  </div>
+  <div class="nordic-card">
+    <div class="nordic-flag">🤷</div>
+    <div class="nordic-label">Allschwil?</div>
+    <div class="nordic-pct" id="other-prob">5%</div>
+  </div>
+</div>
+
+<button class="btn btn-blue" onclick="randomizeNordic()">🔀 &nbsp; Re-roll Origin</button>
+```
+
+  </div>
+</section>
+
+</div>
+
+<div id="easter-egg">
+  <div style="font-size:60px;">🏆🦅🇺🇸</div>
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--usa-red-bright);margin:1rem 0;letter-spacing:3px;">SECRET REVEALED</div>
+  <div style="font-size:13px;color:var(--muted);line-height:2;">
+    Tom's actual business plan:<br>
+    <em style="color:var(--usa-white);">"Marry well. Let the ideas flow."</em><br><br>
+    Execution Rate: 0%<br>
+    Happiness: ✅<br>
+    RAV Attendance: Flawless
+  </div>
+  <button class="btn btn-gold" style="margin-top:1.5rem;" onclick="document.getElementById('easter-egg').style.display='none'">God Bless, Tom.</button>
+</div>
+
+<div class="usa-divider"></div>
+<footer>
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--usa-red-bright);letter-spacing:4px;margin-bottom:1rem;">★ &nbsp; TOM WALTER STEEL™ &nbsp; ★</div>
+
+  <div style="margin-bottom:1rem;">
+    <a href="https://www.arbeitslosen-kasse.ch/" target="_blank">Arbeitslosenkasse Baselland</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.baselland.ch/politik-und-behorden/direktionen/volkswirtschafts-und-gesundheitsdirektion/amt-fur-industrie-gewerbe-und-arbeit-aiga/arbeitsmarkt/regionale-arbeitsvermittlungszentren-rav" target="_blank">RAV Baselland</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.revendo.com/" target="_blank">Revendo GmbH</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.frenkendorf.ch/" target="_blank">Gemeinde Frenkendorf</a>
+  </div>
+
+  <div style="color:#1a1a4a;font-size:9px;line-height:2.2;letter-spacing:1px;">
+    © 2024 TOM WALTER STEEL ENTERPRISES™ (unregistered) · All rights reserved (but there are none).<br>
+    This page is <strong style="color:#5a5aaa;">satirical fiction about a fictional person</strong>. Any resemblance to real persons is entirely coincidental.<br>
+    Powered by Visions™ · Hosted in His Head™ · Funded by the Swiss State™
+  </div>
+
+  <div style="margin-top:1.5rem;font-size:9px;color:#222;letter-spacing:2px;">↑ ↑ ↓ ↓ ← → ← → B A &nbsp; for secret</div>
+</footer>
+
+<script>
+// Stars
+(function(){
+  const bg = document.getElementById('stars-bg');
+  for(let i=0;i<120;i++){
+    const s=document.createElement('div');
+    s.className='star-dot';
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*100+'%';
+    s.style.setProperty('--dur',(Math.random()*4+2)+'s');
+    s.style.setProperty('--bright',(Math.random()*0.5+0.2).toFixed(2));
+    s.style.animationDelay=(Math.random()*5)+'s';
+    bg.appendChild(s);
+  }
+})();
+
+// Progress bars
+setTimeout(()=>{
+  [['p1',97],['p2',2],['p3',100],['p4',4],['p5',88]].forEach(([id,val])=>{
+    const el=document.getElementById(id);
+    if(el) el.style.width=val+'%';
+  });
+},400);
+
+// Slot machine
+const slotEmojis=['💡','🚀','🌍','💼','🤖','🌿','⛽','🔮','🎯','💎','🦙','❄️','🏔️','🍕','🎪','🇺🇸','🦅','⭐'];
+const slotCombos=[
+  ['💡','🤖','🌍','"AI-Powered Global Thought Monetization" — App drops Q3 2027. Probably.'],
+  ['🚀','💎','🦙','"Premium Alpaca NFT Launchpad from Frenkendorf" — Whitelist open. Budget: 0 CHF'],
+  ['🌿','⛽','❄️','"Green Hydrogen for Scandinavian Markets" — Partner still being located geographically'],
+  ['🎯','💼','🔮','"Strategic Vision Consulting™" — Office: kitchen table, Frenkendorf BL'],
+  ['🍕','🤖','💎','"AI Pizzeria with Blockchain Tips" — Investors: none. Vibes: maximum'],
+  ['🦅','🇺🇸','🚀','"American Dream Import/Export GmbH" — Registered: not yet. Dreamed about: absolutely'],
+  ['🎪','🌍','🔮','"Global Vision Circus" — Premiere: once RAV approves leave of absence'],
+];
+
+function spinSlots(){
+  ['reel1','reel2','reel3'].forEach(id=>document.getElementById(id).classList.add('spinning'));
+  let count=0;
+  const iv=setInterval(()=>{
+    ['reel1','reel2','reel3'].forEach(id=>{
+      document.getElementById(id).textContent=slotEmojis[Math.floor(Math.random()*slotEmojis.length)];
+    });
+    count++;
+    if(count>22){
+      clearInterval(iv);
+      ['reel1','reel2','reel3'].forEach(id=>document.getElementById(id).classList.remove('spinning'));
+      const combo=slotCombos[Math.floor(Math.random()*slotCombos.length)];
+      document.getElementById('reel1').textContent=combo[0];
+      document.getElementById('reel2').textContent=combo[1];
+      document.getElementById('reel3').textContent=combo[2];
+      document.getElementById('slot-result').innerHTML=`<strong style="color:var(--usa-red-bright)">NEW IDEA:</strong>&nbsp;${combo[3]}`;
+      launchConfetti();
+    }
+  },75);
+}
+
+function launchConfetti(){
+  const colors=['#B22234','#3C3B6E','#B22234','#FFFFFF','#B22234','#3C3B6E'];
+  for(let i=0;i<35;i++){
+    setTimeout(()=>{
+      const p=document.createElement('div');
+      p.className='confetti-piece';
+      p.style.left=Math.random()*100+'vw';
+      p.style.background=colors[Math.floor(Math.random()*colors.length)];
+      p.style.animationDuration=(Math.random()*2+1.5)+'s';
+      p.style.transform=`rotate(${Math.random()*360}deg)`;
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(),4000);
+    },i*45);
+  }
+}
+
+// Snakes & Ladders
+const BOARD=25;
+const snakes={22:8,18:5,15:3,12:1};
+const ladders={2:14,6:11,10:20};
+const snakeMsgs={
+  22:"🐍 Startup collapses. Investor meeting: ghosted. → Back to square 8.",
+  18:"🐍 Nordic partner doesn't reply again. → Back to square 5.",
+  15:"🐍 Pitch deck still not done. → Back to square 3.",
+  12:"🐍 LinkedIn update, zero engagement. → Back to start.",
+};
+const ladderMsgs={
+  2:"🪜 Great idea in the shower! → Jump to square 14.",
+  6:"🪜 RAV counselor was unusually positive today! → Jump to square 11.",
+  10:"🪜 Wife pays the bill. Again. → Jump to square 20. 💍",
+};
+
+let playerPos=0;
+
+function renderBoard(){
+  const el=document.getElementById('snakes-board');
+  el.innerHTML='';
+  for(let i=BOARD;i>=1;i--){
+    const cell=document.createElement('div');
+    cell.className='board-cell';
+    if(i===playerPos) cell.classList.add('player-cell');
+    else if(snakes[i]) cell.classList.add('snake-cell');
+    else if(ladders[i]) cell.classList.add('ladder-cell');
+    if(i===BOARD) cell.classList.add('goal-cell');
+    const num=document.createElement('div');
+    num.className='cell-num'; num.textContent=i;
+    const icon=document.createElement('div');
+    icon.className='cell-icon';
+    if(i===playerPos) icon.textContent='🧑‍💼';
+    else if(i===BOARD) icon.textContent='👑';
+    else if(snakes[i]) icon.textContent='🐍';
+    else if(ladders[i]) icon.textContent='🪜';
+    cell.appendChild(num);
+    if(icon.textContent) cell.appendChild(icon);
+    el.appendChild(cell);
+  }
+}
+
+function rollDice(){
+  if(playerPos>=BOARD) return;
+  const roll=Math.floor(Math.random()*6)+1;
+  const newPos=Math.min(playerPos+roll,BOARD);
+  const msg=document.getElementById('snake-message');
+  playerPos=newPos;
+  if(playerPos>=BOARD){
+    renderBoard();
+    msg.innerHTML=`🎲 Rolled: <strong style="color:var(--usa-red-bright)">${roll}</strong><br><br>👑 TOM WINS! He is now CEO of SteelVision Nordic. Budget: 0 CHF. Employees: 1 (him). Partner: unconfirmed.`;
+    launchConfetti();
+    return;
+  }
+  let extra='';
+  if(snakes[playerPos]){
+    extra=`<br><br><em style="color:#FFFFFF;">${snakeMsgs[playerPos]}</em>`;
+    const dest=snakes[newPos];
+    setTimeout(()=>{playerPos=dest;renderBoard();},800);
+  } else if(ladders[playerPos]){
+    extra=`<br><br><em style="color:var(--usa-white)">${ladderMsgs[playerPos]}</em>`;
+    const dest=ladders[newPos];
+    setTimeout(()=>{playerPos=dest;renderBoard();},800);
+  }
+  renderBoard();
+  msg.innerHTML=`🎲 Rolled: <strong style="color:var(--usa-red-bright)">${roll}</strong> — now on square <strong>${newPos}</strong>${extra}`;
+}
+
+function resetGame(){
+  playerPos=0; renderBoard();
+  document.getElementById('snake-message').textContent="Roll the dice to start Tom's career journey!";
+}
+
+renderBoard();
+
+// Trump fact check
+const claims=[
+  {text:'"I have the best brain. Probably the best brain anyone has ever seen, maybe in history."',truth:4,verdict:'FALSE',cls:'verdict-lie',explanation:'No peer-reviewed studies confirm this. IQ: not disclosed. Brain scan: not provided. Confidence: entirely off the charts.'},
+  {text:'"I won the 2020 election by a landslide. They stole it."',truth:2,verdict:'DISPROVEN',cls:'verdict-lie',explanation:'60+ court cases dismissed across all jurisdictions. Biden won 306 electoral votes. No fraud evidence found by any court, agency, or audit.'},
+  {text:'"The wall is completely built. One of the greatest construction projects ever."',truth:9,verdict:'EXAGGERATED',cls:'verdict-mostly',explanation:'~80km of new wall built out of 3,200km of border. Mexico paid: $0. "Completely built" is doing a lot of heavy lifting here.'},
+  {text:'"We had the greatest economy in the history of the United States."',truth:18,verdict:'HALF-TRUE',cls:'verdict-partial',explanation:'Economy was strong pre-COVID. But the 1990s posted comparable or better numbers. "Greatest in history" requires a generous definition of history.'},
+  {text:'"I know more about NATO than anyone."',truth:3,verdict:'LOL',cls:'verdict-lol',explanation:"NATO's Secretary General, 30+ defense ministers, and several thousand military strategists took note and said absolutely nothing."},
+  {text:'"Windmills cause cancer."',truth:1,verdict:'SCIENTIFICALLY FALSE',cls:'verdict-lie',explanation:'Not a single peer-reviewed study supports this. WHO, CDC, NIH all disagree. This one is pure vibes.'},
+  {text:'"I\'m the most persecuted person in the history of our country."',truth:3,verdict:'CREATIVE',cls:'verdict-lol',explanation:'Historians politely declined to comment. Nelson Mandela and MLK also could not be reached for confirmation.'},
+];
+
+let claimIdx=0;
+
+function renderClaim(c){
+  document.getElementById('fact-claims').innerHTML=`
+    <div class="trump-claim-box">${c.text}</div>
+    <div class="truth-bar-wrap">
+      <div class="truth-bar-labels"><span>TRUTH CONTENT</span><span>${c.truth}%</span></div>
+      <div class="truth-bar"><div class="truth-fill" style="width:0%">${c.truth}%</div></div>
+    </div>
+    <div class="verdict-tag ${c.cls}">${c.verdict}</div>
+    <div class="fact-explanation">${c.explanation}</div>
+  `;
+  setTimeout(()=>{
+    document.querySelector('.truth-fill').style.width=c.truth+'%';
+  },100);
+}
+
+function loadNextClaim(){
+  claimIdx=(claimIdx+1)%claims.length;
+  renderClaim(claims[claimIdx]);
+}
+
+renderClaim(claims[0]);
+
+// Nordic randomizer
+function randomizeNordic(){
+  const raw=[Math.random(),Math.random(),Math.random(),Math.random()];
+  const total=raw.reduce((a,b)=>a+b,0);
+  const pcts=raw.map(v=>Math.round(v/total*100));
+  pcts[0]+=100-pcts.reduce((a,b)=>a+b,0);
+  ['dk-prob','se-prob','no-prob','other-prob'].forEach((id,i)=>{
+    document.getElementById(id).textContent=pcts[i]+'%';
+  });
+}
+
+// Konami code
+const KONAMI=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+let ki=0;
+document.addEventListener('keydown',e=>{
+  ki=(e.key===KONAMI[ki])?ki+1:0;
+  if(ki===KONAMI.length){
+    document.getElementById('easter-egg').style.display='block';
+    launchConfetti(); ki=0;
+  }
+});
+</script>
+
+</body>
+</html>
